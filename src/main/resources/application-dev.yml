@@ -22,3 +22,8 @@ springdoc:
   swagger-ui:
     path: /documentacion
     operations-sorter: method
+
+gamevault:
+  jwt:
+    secret: "dGhpcy1pcy1hLXZlcnktc2VjdXJlLXNlY3JldC1rZXktZm9yLWdhbWV2YXVsdC1qd3QtYXV0aC10b2tlbnM="
+    expiration-minutes: 60
