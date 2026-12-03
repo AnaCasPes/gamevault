@@ -28,6 +28,7 @@ public record VideojuegoCreateDTO(
         @NotNull(message = "Debes indicar el estudio del videojuego")
         Long estudioId,
 
+        //DETALLES DE PLATAFORMA: JSONB para almacenar los detalles de la plataforma, como requisitos del sistema, características, etc.
         Map<String, Object> detallesPlataforma
 
 ) {}

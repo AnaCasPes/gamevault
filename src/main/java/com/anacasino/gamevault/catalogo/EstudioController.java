@@ -14,8 +14,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/api/v1/estudios")
+@RestController //Marca la clase como controlador cuyas respuestas se serializan —se convierten del objeto Java a texto, aquí a JSON— directamente al cuerpo HTTP.
+@RequestMapping("/api/v1/estudios") //La ruta base del recurso — todo lo que hay dentro de esta clase cuelga de /api/v1/libros.
 public class EstudioController {
 
     private final EstudioService estudioService;
@@ -78,7 +78,7 @@ public class EstudioController {
         return ResponseEntity.noContent().build();
     }
 
-    // En EstudioController
+    
 @Operation(summary = "Ranking de estudios por número de videojuegos publicados")
 @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Ranking completo, ordenado de más a menos videojuegos")
@@ -87,7 +87,11 @@ public class EstudioController {
 public ResponseEntity<List<EstudioRankingDTO>> getRanking() {
     return ResponseEntity.ok(estudioService.obtenerRanking());
 }
-// En EstudioController
+// 200 (petición de lectura correcta), 201 (se ha creado algo), 
+// 204 (correcto, pero no hay nada que devolver — típico en un DELETE), 
+// 400 (la petición está mal formada), 
+// 401/403 (no autenticado / autenticado pero sin permiso, 
+// 404 (el recurso no existe).
 @Operation(summary = "Ranking de estudios con su posición numérica")
 @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Ranking completo, con la posición de cada estudio ya calculada")

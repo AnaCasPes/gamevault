@@ -42,6 +42,7 @@ public class EstudioService {
         return mapToDTO(saved);
     }
 
+    //update() reutiliza LibroCreateDTO (pide los mismos datos que create()) y sigue un patrón parecido, con un matiz: primero tiene que cargar el libro que ya existe.
     @Transactional
     public EstudioResponseDTO update(Long id, EstudioCreateDTO dto) {
         Estudio estudio = estudioRepository.findById(id)

@@ -3,6 +3,9 @@ package com.anacasino.gamevault.catalogo;
 import org.springframework.data.jpa.domain.Specification;
 import java.math.BigDecimal;
 
+//Esa clase sirve para construir filtros de búsqueda dinámicos y combinables sobre Videojuego en Spring Data JPA, sin tener que escribir decenas de métodos fijos ni concatenar consultas a mano.
+
+
 public final class VideojuegoSpecifications {
 
     private VideojuegoSpecifications() { }

@@ -11,6 +11,7 @@ import java.util.List;
 public interface VideojuegoRepository extends 
         JpaRepository<Videojuego, Long>, 
         JpaSpecificationExecutor<Videojuego> {
+                //consulta que no viene de fábrica
              List<Videojuego> findTop5ByOrderByFechaLanzamientoDesc();
              @Query("SELECT v FROM Videojuego v WHERE v.estudio.nombre = :nombreEstudio")
              List<Videojuego> buscarPorNombreDeEstudio(@Param("nombreEstudio") String nombreEstudio);

@@ -19,6 +19,10 @@ public class Estudio {
     private String nombre;
     private String pais;
 
+    //un estudio agrupa sus videojuegos. Si se elimina el estudio, puede tener sentido
+//eliminar también los videojuegos asociados. Si se retira un videojuego de la colección del
+//estudio, orphanRemoval=true permite eliminarlo de la base de datos.
+
      @OneToMany(mappedBy = "estudio", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Videojuego> videojuegos = new ArrayList<>();
 }

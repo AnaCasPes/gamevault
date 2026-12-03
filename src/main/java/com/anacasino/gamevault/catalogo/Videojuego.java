@@ -10,6 +10,9 @@ import java.util.Map;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+/**
+ * Videojuego
+ */
 @Entity
 @Table(name = "videojuego")
 @Getter
@@ -29,6 +32,8 @@ public class Videojuego {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "estudio_id")
     private Estudio estudio;
+
+    //JSONB para almacenar los detalles de la plataforma, como requisitos del sistema, características, etc.
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")

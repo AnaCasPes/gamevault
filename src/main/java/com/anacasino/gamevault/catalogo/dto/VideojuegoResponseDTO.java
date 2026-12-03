@@ -11,5 +11,6 @@ public record VideojuegoResponseDTO(
         LocalDate fechaLanzamiento,
         String nombreEstudio,
 
+        //DETALLES DE PLATAFORMA: JSONB para almacenar los detalles de la plataforma, como requisitos del sistema, características, etc.
         Map<String, Object> detallesPlataforma
 ) {}
